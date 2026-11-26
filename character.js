@@ -1,0 +1,91 @@
+export default class Character {
+    constructor(x, y, width, height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+    }
+    jump() {
+        this.y -= 100;
+    }
+    fall(){
+        this.y +=20;
+    }
+     isColliding(object) {
+        if (
+            Math.abs(this.y + this.height - object.y) < 5 &&
+            this.x + this.width >= object.x &&
+            this.x <= object.x+ object.width
+        ) {
+            return true;
+        }
+        return false;
+    }
+
+    draw() {
+        // Ears
+        fill("brown");
+        noStroke();
+        triangle(
+            this.x - 25, this.y - 5,
+            this.x - 30, this.y - 50,
+            this.x - 5, this.y - 25
+        );
+        triangle(
+            this.x + 25, this.y - 5,
+            this.x + 30, this.y - 50,
+            this.x + 5, this.y - 25
+        );
+
+        // Inner ears
+        fill("hotpink");
+        noStroke();
+        triangle(
+            this.x - 20, this.y - 5,
+            this.x - 27.5, this.y - 45,
+            this.x - 10, this.y - 25
+        );
+        triangle(
+            this.x + 20, this.y - 5,
+            this.x + 27.5, this.y - 45,
+            this.x + 10, this.y - 25
+        );
+
+        // Head
+        fill("brown");
+        ellipse(this.x, this.y, 60, 60);
+
+        // Eyes
+        fill("black");
+        noStroke();
+        ellipse(this.x - 10, this.y - 4, 6, 9);
+        ellipse(this.x + 10, this.y - 4, 6, 9);
+
+        // Eye highlights
+        fill("white");
+        noStroke();
+        ellipse(this.x - 11.5, this.y - 4, 2, 2.5);
+        ellipse(this.x + 8.5, this.y - 4, 2, 2.5);
+
+        // Whiskers
+        stroke(50);
+        line(this.x, this.y + 10, this.x - 40, this.y + 6);
+        line(this.x, this.y + 10, this.x - 40, this.y + 21);
+        line(this.x, this.y + 10, this.x + 40, this.y + 6);
+        line(this.x, this.y + 10, this.x + 40, this.y + 21);
+
+        // Nose
+        fill("hotpink");
+        noStroke();
+        triangle(
+            this.x - 4, this.y + 7.5,
+            this.x + 4, this.y + 7.5,
+            this.x, this.y + 11.5
+        );
+
+        // Mouth
+        fill("hotpink");
+        stroke(50);
+        ellipse(this.x, this.y + 18.5, 5, 4.5);
+    }
+}
