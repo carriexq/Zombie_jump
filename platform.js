@@ -7,6 +7,7 @@ export default class Platform{
     }
     draw() {
     fill("green");
+    noStroke();
     rect(this.x, this.y, this.width, this.height);
 }
 }
