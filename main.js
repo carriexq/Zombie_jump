@@ -1,16 +1,28 @@
 import Platform from "./platform";
+import Character from "./character";
+import platform from "platform";
 let platforms = [];
+let character;
 function setup() {
     createCanvas(400, 600);
+    character = new Character(155, 3, 60, 60);
     
     platforms.push(new Platform(100, 400, 120, 15));
     platforms.push(new Platform(200, 300, 120, 15));
     platforms.push(new Platform(50, 200, 120, 15));
 }
  function draw (){
-    background("gray");
+    background("lightblue");
+    character.fall();
+  
     
     for (let platform of platforms){
         platform.draw();
+
+         if (character.isColliding(platform)) {
+            character.y = platform.y - character.height / 2;
+        }
     }
+        character.draw();
+   
  }
