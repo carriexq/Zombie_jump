@@ -11,11 +11,12 @@ export default class Character {
     fall(){
         this.y +=20;
     }
-     isColliding(object) {
+    isColliding(platform) {
         if (
-            Math.abs(this.y + this.height - object.y) < 5 &&
-            this.x + this.width >= object.x &&
-            this.x <= object.x+ object.width
+        this.previousY + this.height / 2 <= platform.y &&
+        this.y + this.height / 2 >= platform.y &&
+        this.x + this.width / 2 >= platform.x &&
+        this.x - this.width / 2 <= platform.x + platform.width
         ) {
             return true;
         }
