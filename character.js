@@ -1,3 +1,4 @@
+
 export default class Character {
     constructor(x, y, width, height) {
         this.x = x;
@@ -5,12 +6,16 @@ export default class Character {
         this.width = width;
         this.height = height;
     }
+
     jump() {
         this.y -= 100;
     }
-    fall(){
-        this.y +=20;
+
+    fall() {
+        this.previousY = this.y;
+        this.y += 10;
     }
+
     isColliding(platform) {
         if (
         this.previousY + this.height / 2 <= platform.y &&
@@ -65,24 +70,26 @@ export default class Character {
         // Eye highlights
         fill("white");
         noStroke();
-        ellipse(this.x - 11.5, this.y - 4, 2, 2.5);
-        ellipse(this.x + 8.5, this.y - 4, 2, 2.5);
+        ellipse(this.x - 11, this.y - 6, 2, 2);
+        ellipse(this.x + 9, this.y - 6, 2, 2);
+        // Nose
+fill("pink");
+noStroke();
+triangle(
+    this.x - 4, this.y + 5,
+    this.x + 4, this.y + 5,
+    this.x, this.y + 10
+);
 
         // Whiskers
-        stroke(50);
-        line(this.x, this.y + 10, this.x - 40, this.y + 6);
-        line(this.x, this.y + 10, this.x - 40, this.y + 21);
-        line(this.x, this.y + 10, this.x + 40, this.y + 6);
-        line(this.x, this.y + 10, this.x + 40, this.y + 21);
+        stroke("black");
+        strokeWeight(1.5);
 
-        // Nose
-        fill("hotpink");
-        noStroke();
-        triangle(
-            this.x - 4, this.y + 7.5,
-            this.x + 4, this.y + 7.5,
-            this.x, this.y + 11.5
-        );
+        line(this.x - 15, this.y + 5, this.x - 35, this.y);
+        line(this.x - 15, this.y + 10, this.x - 35, this.y + 15);
+
+        line(this.x + 15, this.y + 5, this.x + 35, this.y);
+        line(this.x + 15, this.y + 10, this.x + 35, this.y + 15);
 
         // Mouth
         fill("hotpink");
