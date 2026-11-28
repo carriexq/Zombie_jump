@@ -13,15 +13,28 @@ function setup() {
  function draw (){
     background("lightblue");
     character.fall();
+
+    if (keyIsDown(LEFT_ARROW)){
+        character.moveX(-5);
+    }
+
+    if (keyIsDown(RIGHT_ARROW)) {
+        character.moveX(5);
+    }
   
-    
     for (let platform of platforms){
         platform.draw();
 
          if (character.isColliding(platform)) {
             character.y = platform.y - character.height / 2;
         }
-    }
+    }         
         character.draw();
-   
+        
+ }
+
+ function keyPressed (){
+    if(key === 'ArrowUp'){
+        character.jump();
+    }
  }
