@@ -20,6 +20,10 @@ export default class Character {
         this.y = this.y + this.velocityY;
     }
 
+    moveX(direction) {
+        this.x = this.x + direction;
+    }
+
     isColliding(platform) {
         if (
         this.previousY + this.height / 2 <= platform.y &&
