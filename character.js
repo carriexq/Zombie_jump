@@ -89,5 +89,10 @@ triangle(
 
         line(this.x + 15, this.y + 5, this.x + 35, this.y);
         line(this.x + 15, this.y + 10, this.x + 35, this.y + 15);
+
+        // Mouth
+        fill("hotpink");
+        stroke(50);
+        ellipse(this.x, this.y + 18.5, 5, 4.5);
     }
 }

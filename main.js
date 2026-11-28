@@ -1,6 +1,5 @@
 import Platform from "./platform";
 import Character from "./character";
-import platform from "platform";
 let platforms = [];
 let character;
 function setup() {
