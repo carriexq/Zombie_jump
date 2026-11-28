@@ -27,12 +27,13 @@ function setup() {
 
          if (character.isColliding(platform)) {
             character.y = platform.y - character.height / 2;
+            character.velocityY = 0;
+            character.isGrounded = true;
         }
     }         
         character.draw();
         
  }
-
  function keyPressed (){
     if(key === 'ArrowUp'){
         character.jump();

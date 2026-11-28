@@ -7,10 +7,14 @@ export default class Character {
 
         this.velocityY = 0;
         this.gravity = 0.5;
+        this.isGrounded = true; 
     }
 
     jump() {
-        this.velocityY = -10;
+        if( this.isGrounded){
+            this.velocityY = -12;
+        this.isGrounded = false;
+        }
     }
 
     fall() {
