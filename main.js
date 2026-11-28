@@ -5,7 +5,13 @@ function setup() {
     character = new Character(100, 300, 100, 100);
 }
  function draw (){
-    background("gray");
+    background("gray");      
     character.draw();
-    
+    character.fall();   
  }
+
+function keyPressed(){
+    if (key === UP_ARROW) {
+        character.jump();
+    }
+} 

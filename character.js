@@ -5,15 +5,19 @@ export default class Character {
         this.y = y;
         this.width = width;
         this.height = height;
+
+        this.velocityY = 0;
+        this.gravity = 0.5;
     }
 
     jump() {
-        this.y -= 100;
+        this.velocityY = -10;
     }
 
     fall() {
         this.previousY = this.y;
-        this.y += 10;
+        this.velocityY = this.velocityY + this.gravity;
+        this.y = this.y + this.velocityY;
     }
 
     isColliding(platform) {
