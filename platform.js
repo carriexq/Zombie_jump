@@ -4,6 +4,19 @@ export default class Platform{
         this.y = y;
         this.width = width;
         this.height = height;
+
+        //Motion 
+        this.speed = 2;
+        this.direction = 1; // 1 for down, -1 for up
+        this.startY = y; // Store the initial y position
+        this.endY = y + 150; // Set the end position for the platform's movement
+    }
+
+    move(){
+        this.y = this.y + this.speed * this.direction;
+        if (this.y >= this.endY || this.y <= this.startY){
+            this.direction = this.direction * -1;
+        }
     }
     draw() {
     fill("green");
