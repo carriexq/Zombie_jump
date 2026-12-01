@@ -4,6 +4,7 @@ export default class Platform{
         this.y = y;
         this.width = width;
         this.height = height;
+        this.isMoving = isMoving; // Set to true to enable movement
 
         //Motion 
         this.speed = 2;
@@ -13,9 +14,11 @@ export default class Platform{
     }
 
     move(){
-        this.y = this.y + this.speed * this.direction;
-        if (this.y >= this.endY || this.y <= this.startY){
-            this.direction = this.direction * -1;
+        if (this.isMoving === true) {
+            this.y = this.y + this.speed * this.direction;
+            if (this.y >= this.endY || this.y <= this.startY){
+                this.direction = this.direction * -1;
+            }
         }
     }
     draw() {
