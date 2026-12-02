@@ -2,16 +2,30 @@ import Platform from "./platform";
 import Character from "./character";
 let platforms = [];
 let character;
+let backgroundImage;
+let platformImage1;
+let platformImage2;
+let platformImage3;
+
+function preload() {
+    backgroundImage = loadImage("image/pixel background.png");
+    platformImage1 = loadImage("image/platform2.png");
+    platformImage2 = loadImage("image/platform.png");
+    platformImage3 = loadImage("image/platform3.png");
+}
+
 function setup() {
-    createCanvas(400, 600);
+    createCanvas(400, 2700);
     character = new Character(155, 3, 60, 60);
     
-    platforms.push(new Platform(100, 400, 120, 15));
-    platforms.push(new Platform(200, 300, 120, 15));
-    platforms.push(new Platform(50, 200, 120, 15));
+    platforms.push(new Platform(100, 400, 90, 40, platformImage1));
+    platforms.push(new Platform(200, 300, 90, 32, platformImage2));
+    platforms.push(new Platform(50, 200, 90, 55, platformImage3));
+    platforms.push(new Platform(150, 2600, 90, 40, platformImage2));
 }
  function draw (){
-    background("lightblue");
+    background(backgroundImage);
+
     character.fall();
 
     if (keyIsDown(LEFT_ARROW)){
