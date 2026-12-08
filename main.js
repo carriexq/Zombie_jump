@@ -1,48 +1,21 @@
 import Platform from "./platform";
-import Character from "./character";
 let platforms = [];
-let character;
-let backgroundImage;
-let platformImage1;
-let platformImage2;
-let platformImage3;
 
-function preload() {
-    backgroundImage = loadImage("image/pixel background.png");
-    platformImage1 = loadImage("image/platform2.png");
-    platformImage2 = loadImage("image/platform.png");
-    platformImage3 = loadImage("image/platform3.png");
-}
+function setup() { 
 
-function setup() {
-    createCanvas(400, 2700);
-    character = new Character(155, 3, 60, 60);
+    createCanvas(400, 2100);  
     
-    platforms.push(new Platform(100, 400, 90, 40, platformImage1));
-    platforms.push(new Platform(200, 300, 90, 32, platformImage2));
-    platforms.push(new Platform(50, 200, 90, 55, platformImage3));
-    platforms.push(new Platform(150, 2600, 90, 40, platformImage2));
+    platforms.push(new Platform(40, 1350, 120, 15, this.isMovingY = false, this.isMovingX = true));
+    platforms.push(new Platform(200, 1480, 120, 15, this.isMovingY = false, this.isMovingX = false));
+    platforms.push(new Platform(50, 1850, 120, 15, this.isMovingY = true, this.isMovingX = false));
+    platforms.push(new Platform(20, 1580, 120, 15, this.isMovingY = false, this.isMovingX = false));
+    platforms.push(new Platform(100, 1700, 120, 15, this.isMovingY = false, this.isMovingX = true));
+    platforms.push(new Platform(250, 1820, 120, 15, this.isMovingY = false, this.isMovingX = false));
+    platforms.push(new Platform(250, 2050, 120, 15, this.isMovingY = false, this.isMovingX = false));
+
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- function draw (){
+function draw (){
     background(backgroundImage);
 
     character.fall();
@@ -57,18 +30,10 @@ function setup() {
   
     for (let platform of platforms){
         platform.draw();
+        platform.moveY();
+        platform.moveX();
 
-         if (character.isColliding(platform)) {
-            character.y = platform.y - character.height / 2;
-            character.velocityY = 0;
-            character.isGrounded = true;
-        }
-    }         
-        character.draw();
-        
- }
- function keyPressed (){
-    if(key === 'ArrowUp'){
-        character.jump();
-    }
- }
+    }       
+}
+
+

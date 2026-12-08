@@ -1,13 +1,39 @@
-export default class Platform{
-    constructor(x, y, width, height, image){
-        this.x = x; 
+export default class Platform {
+    constructor(x, y, width, height, isMovingY = false, isMovingX = false) {
+        this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
-        this.image = image;
-        
+        this.isMovingY = isMovingY; // Set to true to enable movementY
+        this.isMovingX = isMovingX; // Set to true to enable movementX
 
+        // Motion
+        this.speed = 2;
+        this.direction = 1; // 1 for down/right, -1 for up/left
+        this.startY = y; // Store the initial y position
+        this.endY = y + 150; // Set the end position for the platform's movement
+        this.startX = x;
+        this.endX = x + 150; // Set the end position for the platform's movement
     }
+
+    moveX() {
+        if (this.isMovingX === true) {
+            this.x = this.x + this.speed * this.direction;
+            if (this.x >= this.endX || this.x <= this.startX) {
+                this.direction = this.direction * -1;
+            }
+        }
+    }
+
+    moveY() {
+        if (this.isMovingY === true) {
+            this.y = this.y + this.speed * this.direction;
+            if (this.y >= this.endY || this.y <= this.startY) {
+                this.direction = this.direction * -1;
+            }
+        }
+    }
+
     draw() {
     image(this.image, this.x, this.y-8, this.width, this.height);
 
