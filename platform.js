@@ -35,7 +35,7 @@ export default class Platform {
     }
 
     draw() {
-    image(this.image, this.x, this.y-8, this.width, this.height);
+    image(this.image, this.x, this.y, this.width, this.height);
 
     }
 }
