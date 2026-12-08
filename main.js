@@ -23,6 +23,25 @@ function setup() {
     platforms.push(new Platform(50, 200, 90, 55, platformImage3));
     platforms.push(new Platform(150, 2600, 90, 40, platformImage2));
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  function draw (){
     background(backgroundImage);
 
