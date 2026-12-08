@@ -14,7 +14,7 @@ function setup() {
 
     createCanvas(400, 2100);  
     
-    character = new Character(200, 100, 50, 50);
+    character = new Character(300, 2020, 50, 50);
     platforms.push(new Platform(40, 1350, 120, 15, false, true, platformImage));
     platforms.push(new Platform(200, 1480, 120, 15, false, false, platformImage));
     platforms.push(new Platform(50, 1850, 120, 15, true, false, platformImage));
