@@ -1,12 +1,12 @@
 export default class Platform {
-    constructor(x, y, width, height, isMovingY = false, isMovingX = false) {
+    constructor(x, y, width, height, isMovingY = false, isMovingX = false, image) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.isMovingY = isMovingY; // Set to true to enable movementY
         this.isMovingX = isMovingX; // Set to true to enable movementX
-
+        this.image = image; // Store the image for the platform
         // Motion
         this.speed = 2;
         this.direction = 1; // 1 for down/right, -1 for up/left
