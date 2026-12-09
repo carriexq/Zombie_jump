@@ -45,7 +45,7 @@ export default class Character {
 
     draw() {
         // Ears
-        fill("brown");
+        fill("green");
         noStroke();
         triangle(
             this.x - 25, this.y - 5,
@@ -73,7 +73,7 @@ export default class Character {
         );
 
         // Head
-        fill("brown");
+        fill("green");
         ellipse(this.x, this.y, 60, 60);
 
         // Eyes
