@@ -15,66 +15,82 @@ function setup() {
 
     createCanvas(400, 2700);  
     
-    character = new Character(300, 2020, 50, 50);
+    character = new Character(150, 2570, 50, 50);
 
 
-    platforms.push(new Platform(40, 1350, 120, 15, false, true, platformImage));
-    platforms.push(new Platform(200, 1480, 120, 15, false, false, platformImage));
-    platforms.push(new Platform(50, 1850, 120, 15, true, false, platformImage));
-    platforms.push(new Platform(20, 1580, 120, 15, false, false, platformImage));
-    platforms.push(new Platform(100, 1700, 120, 15, false, true, platformImage));
-    platforms.push(new Platform(250, 1820, 120, 15, false, false, platformImage));
-    platforms.push(new Platform(250, 2050, 120, 15, false, false, platformImage));
+    platforms.push(new Platform(40, 1350, 120, 30, false, true, platformImage));
+    platforms.push(new Platform(200, 1480, 120, 30, false, false, platformImage));
+    platforms.push(new Platform(50, 1850, 120, 30, true, false, platformImage));
+    platforms.push(new Platform(20, 1580, 120, 30, false, false, platformImage));
+    platforms.push(new Platform(100, 1700, 120, 30, false, true, platformImage));
+    platforms.push(new Platform(250, 1820, 120, 30, false, false, platformImage));
+    platforms.push(new Platform(250, 2050, 120, 30, false, false, platformImage));
+    platforms.push(new Platform(100, 2600, 120, 30, false, false, platformImage));
+    platforms.push(new Platform(200, 2500, 120, 30, false, true, platformImage));
 
 }
 
-function draw (){
+
+function draw() {
     background(backgroundImage);
 
-    character.fall();
-    character.isGrounded = false;
-
-
-    
-
-    if (keyIsDown(LEFT_ARROW)){
+    // Player movement
+    if (keyIsDown(LEFT_ARROW)) {
         character.moveX(-5);
     }
 
     if (keyIsDown(RIGHT_ARROW)) {
         character.moveX(5);
     }
-  
-for (let platform of platforms) {
-    let previousX = platform.x;
-    let previousY = platform.y;
 
-    platform.moveY();
-    platform.moveX();
+    // Reset grounded state
+    character.isGrounded = false;
 
-    if (character.currentPlatform === platform) {
-        character.x = character.x +  (platform.x - previousX);
-        character.y = character.y +  (platform.y - previousY);
-        
-        if (character.x + character.width / 2 > platform.x &&
-            character.x - character.width / 2 < platform.x + platform.width) {
+    // Move platforms and save their previous positions
+    for (let platform of platforms) {
+        platform.previousX = platform.x;
+        platform.previousY = platform.y;
+
+        platform.moveY();
+        platform.moveX();
+    }
+
+    // Move character together with its current platform
+    if (character.currentPlatform !== null) {
+        let platform = character.currentPlatform;
+
+        character.x = character.x + (platform.x - platform.previousX);
+        character.y = character.y + (platform.y - platform.previousY);
+
+        // Check if character is still above the platform
+        if (
+            character.x + character.width / 2 > platform.x &&
+            character.x - character.width / 2 < platform.x + platform.width
+        ) {
             character.isGrounded = true;
+            character.velocityY = 0;
         } else {
             character.currentPlatform = null;
         }
-    } 
-    platform.draw(); 
-  
-if (character.velocityY > 0 && character.isColliding(platform)) {
-    character.y = platform.y - character.height / 2;
-    character.velocityY = 0;
-    character.isGrounded = true;
-    character.currentPlatform = platform;
-}
+    }
 
+    if (!character.isGrounded) {
+        character.fall();
+    }
+
+    // Check collisions with platforms
+    for (let platform of platforms) {
+        if (character.velocityY > 0 && character.isColliding(platform)) {
+            character.y = platform.y - character.height / 2;
+            character.velocityY = 0;
+            character.isGrounded = true;
+            character.currentPlatform = platform;
+        }
+
+        platform.draw();
+    }
 
     character.draw();
-}
 }
  
 function keyPressed() {

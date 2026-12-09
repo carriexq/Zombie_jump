@@ -46,7 +46,7 @@ export default class Character {
     draw() {
         // Ears
         fill("green");
-        noStroke();
+        stroke("black");
         triangle(
             this.x - 25, this.y - 5,
             this.x - 30, this.y - 50,
@@ -74,22 +74,21 @@ export default class Character {
 
         // Head
         fill("green");
+        stroke("black");
         ellipse(this.x, this.y, 60, 60);
 
         // Eyes
         fill("black");
-        noStroke();
         ellipse(this.x - 10, this.y - 4, 6, 9);
         ellipse(this.x + 10, this.y - 4, 6, 9);
 
         // Eye highlights
         fill("white");
-        noStroke();
         ellipse(this.x - 11, this.y - 6, 2, 2);
         ellipse(this.x + 9, this.y - 6, 2, 2);
         // Nose
 fill("pink");
-noStroke();
+stroke("black");
 triangle(
     this.x - 4, this.y + 5,
     this.x + 4, this.y + 5,
