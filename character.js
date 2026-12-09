@@ -1,26 +1,30 @@
 export default class Character {
-    constructor(x, y, width, height) {
+    constructor(x, y, width, height, currentPlatform = null) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
+        this.currentPlatform = currentPlatform;
 
         this.velocityY = 0;
         this.gravity = 0.5;
-        this.isGrounded = true; 
+        this.isGrounded = true;
     }
 
     jump() {
-        if( this.isGrounded){
+        if (this.isGrounded) {
             this.velocityY = -12;
-        this.isGrounded = false;
+            this.isGrounded = false;
+            this.currentPlatform = null;
         }
     }
 
     fall() {
-        this.previousY = this.y;
-        this.velocityY = this.velocityY + this.gravity;
-        this.y = this.y + this.velocityY;
+        if (this.isGrounded === false) {
+            this.previousY = this.y;
+            this.velocityY = this.velocityY + this.gravity;
+            this.y = this.y + this.velocityY;
+        }
     }
 
     moveX(direction) {
