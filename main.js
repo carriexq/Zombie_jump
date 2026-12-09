@@ -1,23 +1,43 @@
 import Platform from "./platform";
 import Character from "./character";
+import Button from "./buttonPlay";
+
+
 let platforms = [];
 let character;
+
 let backgroundImage;
 let platformImage;
 
+// Game states
+const gameState = {
+    win: "gameWon",
+	lose: "gameLose",
+    intro: "gameIntro",
+    active: "gameActive",
+};
+
+let currentGameState = gameState.intro;
+
+let buttonPlayImage;
 
 function preload() {
     backgroundImage = loadImage("image/pixel background.png");
     platformImage = loadImage("image/platform.png");
+    buttonPlayImage = loadImage("assets/play-button.png");
 }
 
 function setup() { 
 
     createCanvas(400, 2700);  
-    
+
+    // Create character
     character = new Character(150, 2570, 50, 50);
 
+    //Create button play
+    buttonPlay = new Button(55, 1300, 300, 200, buttonPlayImage);
 
+    //Creatre platforms
     platforms.push(new Platform(40, 1350, 120, 30, false, true, platformImage));
     platforms.push(new Platform(200, 1480, 120, 30, false, false, platformImage));
     platforms.push(new Platform(50, 1850, 120, 30, true, false, platformImage));
@@ -27,13 +47,42 @@ function setup() {
     platforms.push(new Platform(250, 2050, 120, 30, false, false, platformImage));
     platforms.push(new Platform(100, 2600, 120, 30, false, false, platformImage));
     platforms.push(new Platform(200, 2500, 120, 30, false, true, platformImage));
-
+    
 }
 
 
 function draw() {
     background(backgroundImage);
 
+
+    if (currentGameState === gameState.intro) {
+        buttonPlay.draw();
+
+
+    } else if (currentGameState === gameState.active) {
+        gameLoop();
+    } else if (currentGameState === gameState.win) {
+        fill("black");
+        textSize(32);
+        textAlign(CENTER, CENTER);
+        text("You Win!", width / 2, height / 2);
+    } else if (currentGameState === gameState.lose) {
+        fill("black");
+        textSize(32);
+        textAlign(CENTER, CENTER);
+        text("Game Over", width / 2, height / 2);
+    }
+
+}
+
+function mousePressed() {
+    if (currentGameState === gameState.intro && buttonPlay.isClicked()){
+          currentGameState = gameState.active;
+     }
+ }
+
+
+function gameLoop() {
     // Player movement
     if (keyIsDown(LEFT_ARROW)) {
         character.moveX(-5);

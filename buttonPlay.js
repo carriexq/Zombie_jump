@@ -1,4 +1,4 @@
-export default class ButtonPlay {
+export default class Button {
     constructor(x, y, width, height, image) {
         this.x = x;
         this.y = y;
