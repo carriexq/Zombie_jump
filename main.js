@@ -12,6 +12,8 @@ let platformImage;
 let winHeight = 220; 
 let introImage;
 let buttonPlayAgainImage;
+let youWinImage;
+let playAgainButton;
 
 // Camera roll 
 let cameraY = 0;
@@ -34,21 +36,29 @@ function preload() {
     characterImage = loadImage("image/zombiecat.png");
     introImage = loadImage("image/intro.png");
     buttonPlayAgainImage = loadImage("image/playagain.png");
+    youWinImage = loadImage("image/win.png");
+    playAgainButton = loadImage("image/playagain.png");
 }
-
+ 
 function setup() { 
  
     createCanvas(400, 600);  
 
     // Create character
-    character = new Character(190, 2520, 80, 80, null, characterImage);
+    character = new Character(190, 2520, 70, 80, null, characterImage);
     cameraY = character.y - height / 2;  
 
     //Create button play
     buttonPlay = new Button(100, 400, 200, 100, buttonPlayImage); 
 
-    //Play again button
+    //Play again after lose button
     buttonPlayAgain = new Button(50, 250, 300, 100, buttonPlayAgainImage);
+
+    //Win table
+    youWin = new Button(50, 100, 300, 200, youWinImage);
+
+    // Play again after win button
+    playAgainButton = new Button(75, 320, 250, 100, buttonPlayAgainImage);
 
     //Creatre platforms
     // Starting platforms
@@ -93,10 +103,8 @@ function draw() {
     } else if (currentGameState === gameState.active) {
         gameLoop();
     } else if (currentGameState === gameState.win) {
-        fill("black");
-        textSize(32);
-        textAlign(CENTER, CENTER);
-        text("You Win!", width / 2, height / 2);
+        youWin.draw();
+        playAgainButton.draw();
     } else if (currentGameState === gameState.lose) {
         buttonPlayAgain.draw();
     }
@@ -106,19 +114,21 @@ function draw() {
 function mousePressed() {
     if (currentGameState === gameState.intro && buttonPlay.isClicked()){
           currentGameState = gameState.active;
-     } else if (currentGameState === gameState.lose && buttonPlayAgain.isClicked()){
+     }  if (currentGameState === gameState.lose && buttonPlayAgain.isClicked()){
+        restartGame();
+    } else if (currentGameState === gameState.win && playAgainButton.isClicked()){
         restartGame();
     }
 }
 
 function restartGame() {
-    character = new Character(190, 2520, 80, 80, null, characterImage);
+    character = new Character(190, 2520, 70, 80, null, characterImage);
     cameraY = character.y - height / 2;
 
     currentGameState = gameState.active;
 }
 
-
+ 
 
 function gameLoop() {
     // Player movement
@@ -199,7 +209,7 @@ function gameLoop() {
  
         platform.draw();
     }
-
+ 
     character.draw();
     pop();
 }
