@@ -107,8 +107,15 @@ function mousePressed() {
     if (currentGameState === gameState.intro && buttonPlay.isClicked()){
           currentGameState = gameState.active;
      } else if (currentGameState === gameState.lose && buttonPlayAgain.isClicked()){
-        currentGameState = gameState.active; 
+        restartGame();
     }
+}
+
+function restartGame() {
+    character = new Character(190, 2520, 80, 80, null, characterImage);
+    cameraY = character.y - height / 2;
+
+    currentGameState = gameState.active;
 }
 
 
@@ -128,6 +135,7 @@ function gameLoop() {
     } else if (character.y < winHeight){
         currentGameState = gameState.win;
     }
+    
 
     
 
@@ -160,6 +168,7 @@ function gameLoop() {
             character.currentPlatform = null;
         }
     }
+    
 
     
     if (!character.isGrounded) {
@@ -174,10 +183,10 @@ function gameLoop() {
     push();
     translate(0, -cameraY);
 
-    image(backgroundImage, 0, 100, 400, 2700);
+    image(backgroundImage, 0, 120, 400, 2700);
 
-    
-
+     
+ 
 
     // Check collisions with platforms
     for (let platform of platforms) {
