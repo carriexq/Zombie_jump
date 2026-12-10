@@ -5,6 +5,7 @@ import Button from "./buttonPlay";
 
 let platforms = [];
 let character;
+let characterImage;
 let buttonPlay;
 let backgroundImage;
 let platformImage;
@@ -29,6 +30,7 @@ function preload() {
     backgroundImage = loadImage("image/pixel background.png");
     platformImage = loadImage("image/platform.png");
     buttonPlayImage = loadImage("assets/play-button.png");
+    characterImage = loadImage("image/zombiecat.png");
 }
 
 function setup() { 
@@ -36,7 +38,7 @@ function setup() {
     createCanvas(400, 600);  
 
     // Create character
-    character = new Character(150, 2570, 50, 50);
+    character = new Character(230, 2520, 120, 100, null, characterImage);
     cameraY = character.y - height / 2;  
 
     //Create button play

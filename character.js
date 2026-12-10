@@ -1,10 +1,11 @@
 export default class Character {
-    constructor(x, y, width, height, currentPlatform = null) {
+    constructor(x, y, width, height, currentPlatform = null, image) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.currentPlatform = currentPlatform;
+        this.image = image;
 
         this.velocityY = 0;
         this.gravity = 0.5;
@@ -43,71 +44,13 @@ export default class Character {
         return false;
     }
 
-    draw() {
-        // Ears
-        fill("green");
-        stroke("black");
-        triangle(
-            this.x - 25, this.y - 5,
-            this.x - 30, this.y - 50,
-            this.x - 5, this.y - 25
-        );
-        triangle(
-            this.x + 25, this.y - 5,
-            this.x + 30, this.y - 50,
-            this.x + 5, this.y - 25
-        );
-
-        // Inner ears
-        fill("hotpink");
-        noStroke();
-        triangle(
-            this.x - 20, this.y - 5,
-            this.x - 27.5, this.y - 45,
-            this.x - 10, this.y - 25
-        );
-        triangle(
-            this.x + 20, this.y - 5,
-            this.x + 27.5, this.y - 45,
-            this.x + 10, this.y - 25
-        );
-
-        // Head
-        fill("green");
-        stroke("black");
-        ellipse(this.x, this.y, 60, 60);
-
-        // Eyes
-        fill("black");
-        ellipse(this.x - 10, this.y - 4, 6, 9);
-        ellipse(this.x + 10, this.y - 4, 6, 9);
-
-        // Eye highlights
-        fill("white");
-        ellipse(this.x - 11, this.y - 6, 2, 2);
-        ellipse(this.x + 9, this.y - 6, 2, 2);
-        // Nose
-fill("pink");
-stroke("black");
-triangle(
-    this.x - 4, this.y + 5,
-    this.x + 4, this.y + 5,
-    this.x, this.y + 10
-);
-
-        // Whiskers
-        stroke("black");
-        strokeWeight(1.5);
-
-        line(this.x - 15, this.y + 5, this.x - 35, this.y);
-        line(this.x - 15, this.y + 10, this.x - 35, this.y + 15);
-
-        line(this.x + 15, this.y + 5, this.x + 35, this.y);
-        line(this.x + 15, this.y + 10, this.x + 35, this.y + 15);
-
-        // Mouth
-        fill("hotpink");
-        stroke(50);
-        ellipse(this.x, this.y + 18.5, 5, 4.5);
-    }
+   draw() {
+    image(
+        this.image,
+        this.x - this.width / 2 - 40,
+        this.y - this.height / 2 + 20,
+        this.width,
+        this.height
+    );
+}
 }
