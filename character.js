@@ -1,11 +1,12 @@
 export default class Character {
-    constructor(x, y, width, height, currentPlatform = null, image) {
+    constructor(x, y, width, height, currentPlatform = null, image, ) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
         this.currentPlatform = currentPlatform;
         this.image = image;
+   
 
         this.velocityY = 0;
         this.gravity = 0.5;
@@ -36,8 +37,8 @@ export default class Character {
         if (
         this.previousY + this.height / 2 <= platform.y &&
         this.y + this.height / 2 >= platform.y &&
-        this.x + this.width / 2 >= platform.x &&
-        this.x - this.width / 2 <= platform.x + platform.width
+        this.x + this.width / 4 >= platform.x &&
+        this.x - this.width / 4 <= platform.x + platform.width
         ) {
             return true;
         }
@@ -45,10 +46,11 @@ export default class Character {
     }
 
    draw() {
+
     image(
         this.image,
-        this.x - this.width / 2 - 40,
-        this.y - this.height / 2 + 20,
+        this.x - this.width / 2,
+        this.y - this.height / 2 + 10,
         this.width,
         this.height
     );

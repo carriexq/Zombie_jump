@@ -9,7 +9,9 @@ let characterImage;
 let buttonPlay;
 let backgroundImage;
 let platformImage;
-let winHeight = 100; 
+let winHeight = 220; 
+let introImage;
+let buttonPlayAgainImage;
 
 // Camera roll 
 let cameraY = 0;
@@ -21,28 +23,33 @@ const gameState = {
     intro: "gameIntro",
     active: "gameActive",
 };
-
+    
 let currentGameState = gameState.intro;
 
-let buttonPlayImage;
-
+   
 function preload() {
-    backgroundImage = loadImage("image/pixel background.png");
+    backgroundImage = loadImage("image/background.png");
     platformImage = loadImage("image/platform.png");
-    buttonPlayImage = loadImage("assets/play-button.png");
+    buttonPlayImage = loadImage("image/buttonplay.png");
     characterImage = loadImage("image/zombiecat.png");
+    introImage = loadImage("image/intro.png");
+    buttonPlayAgainImage = loadImage("image/playagain.png");
 }
 
 function setup() { 
-
+ 
     createCanvas(400, 600);  
 
     // Create character
-    character = new Character(230, 2520, 120, 100, null, characterImage);
+    character = new Character(190, 2520, 80, 80, null, characterImage);
     cameraY = character.y - height / 2;  
 
     //Create button play
-    buttonPlay = new Button(50, 200, 300, 200, buttonPlayImage); 
+    buttonPlay = new Button(100, 400, 200, 100, buttonPlayImage); 
+
+    //Play again button
+    buttonPlayAgain = new Button(50, 250, 300, 100, buttonPlayAgainImage);
+
     //Creatre platforms
     // Starting platforms
     platforms.push(new Platform(140, 2600, 100, 30, false, false, platformImage));
@@ -72,16 +79,17 @@ function setup() {
   platforms.push(new Platform(200, 520, 100, 30, false, false, platformImage));
   platforms.push(new Platform(40, 390, 100, 30, false, false, platformImage));
   platforms.push(new Platform(180, 260, 100, 30, false, false, platformImage));
-  platforms.push(new Platform(70, 130, 100, 30, false, false, platformImage));
 }
- 
+  
 
 function draw() {
 
-    if (currentGameState === gameState.intro) {
+    if (currentGameState === gameState.intro) { 
+        image(introImage, 0, 0, 400, 600);
         buttonPlay.draw();
 
-
+  
+ 
     } else if (currentGameState === gameState.active) {
         gameLoop();
     } else if (currentGameState === gameState.win) {
@@ -90,10 +98,7 @@ function draw() {
         textAlign(CENTER, CENTER);
         text("You Win!", width / 2, height / 2);
     } else if (currentGameState === gameState.lose) {
-        fill("black");
-        textSize(32);
-        textAlign(CENTER, CENTER);
-        text("Game Over", width / 2, height / 2);
+        buttonPlayAgain.draw();
     }
  
 }
@@ -101,8 +106,11 @@ function draw() {
 function mousePressed() {
     if (currentGameState === gameState.intro && buttonPlay.isClicked()){
           currentGameState = gameState.active;
-     }
- }
+     } else if (currentGameState === gameState.lose && buttonPlayAgain.isClicked()){
+        currentGameState = gameState.active; 
+    }
+}
+
 
 
 function gameLoop() {
@@ -120,6 +128,8 @@ function gameLoop() {
     } else if (character.y < winHeight){
         currentGameState = gameState.win;
     }
+
+    
 
     // Reset grounded state
     character.isGrounded = false;
@@ -141,8 +151,8 @@ function gameLoop() {
         character.y = character.y + (platform.y - platform.previousY);
         // Check if character is still above the platform
         if (
-            character.x + character.width / 2 > platform.x &&
-            character.x - character.width / 2 < platform.x + platform.width
+            character.x + character.width / 4 > platform.x &&
+            character.x - character.width / 4 < platform.x + platform.width
         ) {
             character.isGrounded = true;
             character.velocityY = 0;
@@ -151,6 +161,7 @@ function gameLoop() {
         }
     }
 
+    
     if (!character.isGrounded) {
         character.fall();
     }
@@ -163,7 +174,7 @@ function gameLoop() {
     push();
     translate(0, -cameraY);
 
-    image(backgroundImage, 0, 0, 400, 2700);
+    image(backgroundImage, 0, 100, 400, 2700);
 
     
 
@@ -176,14 +187,14 @@ function gameLoop() {
             character.isGrounded = true;
             character.currentPlatform = platform;
         }
-
+ 
         platform.draw();
     }
 
     character.draw();
     pop();
 }
- 
+  
 function keyPressed() {
     if (keyCode === UP_ARROW && character.isGrounded) {
         character.jump();
