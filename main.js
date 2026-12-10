@@ -98,8 +98,6 @@ function draw() {
         image(introImage, 0, 0, 400, 600);
         buttonPlay.draw();
 
-  
- 
     } else if (currentGameState === gameState.active) {
         gameLoop();
     } else if (currentGameState === gameState.win) {
