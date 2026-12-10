@@ -42,21 +42,39 @@ function setup() {
     //Create button play
     buttonPlay = new Button(50, 200, 300, 200, buttonPlayImage); 
     //Creatre platforms
-    platforms.push(new Platform(40, 1350, 120, 30, false, true, platformImage));
-    platforms.push(new Platform(200, 1480, 120, 30, false, false, platformImage));
-    platforms.push(new Platform(50, 1850, 120, 30, true, false, platformImage));
-    platforms.push(new Platform(20, 1580, 120, 30, false, false, platformImage));
-    platforms.push(new Platform(100, 1700, 120, 30, false, true, platformImage));
-    platforms.push(new Platform(250, 1820, 120, 30, false, false, platformImage));
-    platforms.push(new Platform(250, 2050, 120, 30, false, false, platformImage));
-    platforms.push(new Platform(100, 2600, 120, 30, false, false, platformImage));
-    platforms.push(new Platform(200, 2500, 120, 30, false, true, platformImage));
-    
-}
+    // Starting platforms
+    platforms.push(new Platform(140, 2600, 100, 30, false, false, platformImage));
+    platforms.push(new Platform(40, 2470, 100, 30, false, false, platformImage));
+    platforms.push(new Platform(200, 2340, 100, 30, false, true, platformImage));
+ 
+    // Lower part 
+    platforms.push(new Platform(100, 2210, 100, 30, false, false, platformImage));
+    platforms.push(new Platform(250, 2030, 100, 30, true, false, platformImage));
+    platforms.push(new Platform(70, 1950, 100, 30, false, false, platformImage));
+   
+    // Middle part 
+    platforms.push(new Platform(220, 1820, 100, 30, false, false, platformImage));
+    platforms.push(new Platform(40, 1690, 100, 30, false, true, platformImage));
+    platforms.push(new Platform(180, 1560, 100, 30, false, false, platformImage));
+    platforms.push(new Platform(250, 1430, 100, 30, false, false, platformImage));
 
+    // Upper part
+   platforms.push(new Platform(80, 1250, 100, 30, true, false, platformImage));
+   platforms.push(new Platform(220, 1170, 100, 30, false, false, platformImage));
+   platforms.push(new Platform(30, 980, 100, 30, true, false, platformImage));
+   platforms.push(new Platform(180, 910, 100, 30, false, false, platformImage));
+ 
+   // Top part 
+  platforms.push(new Platform(250, 780, 100, 30, false, false, platformImage));
+  platforms.push(new Platform(80, 650, 100, 30, false, false, platformImage));
+  platforms.push(new Platform(200, 520, 100, 30, false, false, platformImage));
+  platforms.push(new Platform(40, 390, 100, 30, false, false, platformImage));
+  platforms.push(new Platform(180, 260, 100, 30, false, false, platformImage));
+  platforms.push(new Platform(70, 130, 100, 30, false, false, platformImage));
+}
+ 
 
 function draw() {
-
 
     if (currentGameState === gameState.intro) {
         buttonPlay.draw();
@@ -75,7 +93,7 @@ function draw() {
         textAlign(CENTER, CENTER);
         text("Game Over", width / 2, height / 2);
     }
-
+ 
 }
 
 function mousePressed() {
@@ -119,7 +137,6 @@ function gameLoop() {
 
         character.x = character.x + (platform.x - platform.previousX);
         character.y = character.y + (platform.y - platform.previousY);
-
         // Check if character is still above the platform
         if (
             character.x + character.width / 2 > platform.x &&
