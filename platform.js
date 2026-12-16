@@ -1,13 +1,5 @@
 export default class Platform {
-    constructor(x, 
-        y, 
-        width, 
-        height, 
-        isMovingY = false, 
-        isMovingX = false, 
-        image,
-        isBreakingPlatform = false
-    ) {
+    constructor(x, y, width, height, isMovingY = false, isMovingX = false, image) {
         this.x = x;
         this.y = y;
         this.width = width;
@@ -15,8 +7,6 @@ export default class Platform {
         this.isMovingY = isMovingY; // Set to true to enable movementY
         this.isMovingX = isMovingX; // Set to true to enable movementX
         this.image = image; // Store the image for the platform
-
-
         // Motion
         this.speed = 2;
         this.direction = 1; // 1 for down/right, -1 for up/left
@@ -24,13 +14,6 @@ export default class Platform {
         this.endY = y + 150; // Set the end position for the platform's movement
         this.startX = x;
         this.endX = x + 150; // Set the end position for the platform's movement
-
-        // Breaking platform
-        this.isBreakingPlatform = isBreakingPlatform;
-        this.isBreaking = false;
-        this.isBroken = false;
-        this.breakTimer = 30;
-
     }
 
     moveX() {
@@ -51,25 +34,9 @@ export default class Platform {
         }
     }
 
-    breakPlatform() {
-        if (this.isBreakingPlatform && !this.isBreaking && !this.isBroken) {
-            this.isBreaking = true;
-        }
-    }
-
-    update() {
-        if (this.isBreaking) {
-            this.breakTimer--;
-
-            if (this.breakTimer <= 0) {
-                this.isBroken = true;
-            }
-        }
-    }
-
     draw() {
-        if (!this.isBroken) {
-            image(this.image, this.x, this.y, this.width, this.height);
-        }
+    image(this.image, this.x, this.y, this.width, this.height);
+
     }
 }
+
