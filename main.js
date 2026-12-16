@@ -73,34 +73,62 @@ function setup() {
 
     // Starting platforms
     platforms.push(new Platform(140, 2600, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(40, 2470, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(200, 2340, 100, 30, false, true, platformImage, false));
+   
+    let previousX = 140;
+    let previousY = 2600;
+    let previousWasMoving = false;
 
-    // Lower part
-    platforms.push(new Platform(100, 2210, 100, 30, false, false, breakingPlatformImage, true));
-    platforms.push(new Platform(250, 2030, 100, 30, true, false, platformImage, false));
-    platforms.push(new Platform(70, 1950, 100, 30, false, false, platformImage, false));
-  
-    // Middle part
-    platforms.push(new Platform(220, 1820, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(40, 1690, 100, 30, false, true, platformImage, false));
-    platforms.push(new Platform(180, 1560, 100, 30, false, false, breakingPlatformImage, true));
-    platforms.push(new Platform(250, 1430, 100, 30, false, false, platformImage, false));
 
-    // Upper part
-    platforms.push(new Platform(80, 1250, 100, 30, true, false, platformImage, false));
-    platforms.push(new Platform(220, 1170, 100, 30, false, false, breakingPlatformImage, true));
-    platforms.push(new Platform(30, 980, 100, 30, true, false, platformImage, false));
-    platforms.push(new Platform(180, 910, 100, 30, false, false, platformImage, false));
+    for (let i = 0; i < 30; i++) {
 
-    // Top part
-    platforms.push(new Platform(250, 780, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(80, 650, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(200, 520, 100, 30, false, false, breakingPlatformImage, true));
-    platforms.push(new Platform(40, 390, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(180, 260, 100, 30, false, false, platformImage, false));
-   }
+    // Random horizontal position
+    let x;
+
+    do {
+        x = random(20, 280);
+    } while (Math.abs(x - previousX) < 100);
+
+    // Random vertical distance
+     let y = previousY - random(90, 110);
+     if (y < winHeight) {
+    break;
+}
     
+
+    // Platform types
+    let isMovingX = false;
+    let isMovingY = false;
+    let isBreakingPlatform = false;
+
+    let type = random(100);
+
+    if (type < 25 && !previousWasMoving) {
+    isMovingX = true;
+    x = constrain(x, 0, 150);
+    previousWasMoving = true;
+    } else if (type < 35 && !previousWasMoving) {
+    isMovingY = true;
+    previousWasMoving = true;
+    } else if (type < 50) {
+    isBreakingPlatform = true;
+    previousWasMoving = false;
+
+    } else {
+    previousWasMoving = false;
+  }
+ 
+    // Platform image based on type
+    let image = platformImage;
+     if (isBreakingPlatform) {
+        image = breakingPlatformImage;
+     }
+
+     // Create platform and add to array
+    platforms.push(new Platform(x, y, 100, 30, isMovingY, isMovingX, image, isBreakingPlatform));
+    previousX = x;
+    previousY = y;
+    }
+}
 
 
 function draw() {
@@ -142,11 +170,11 @@ function restartGame() {
 function gameLoop() {
     // Player movement
     if (keyIsDown(LEFT_ARROW)) {
-        character.moveX(-5);
+        character.moveX(-7);
     }
 
     if (keyIsDown(RIGHT_ARROW)) {
-        character.moveX(5);
+        character.moveX(7);
     }
 
     if (character.y > cameraY + height + character.height) {
@@ -229,6 +257,7 @@ function gameLoop() {
             character.currentPlatform = platform;
         }
         character.jump();
+        
      }
  
         platform.draw();

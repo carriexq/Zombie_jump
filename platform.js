@@ -23,7 +23,7 @@ export default class Platform {
         this.speed = 2;
         this.direction = 1; // 1 for down/right, -1 for up/left
         this.startY = y; // Store the initial y position
-        this.endY = y + 150; // Set the end position for the platform's movement
+        this.endY = y + 50; // Set the end position for the platform's movement
         this.startX = x;
         this.endX = x + 150; // Set the end position for the platform's movement
 
