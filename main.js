@@ -228,7 +228,8 @@ function gameLoop() {
             character.isGrounded = true;
             character.currentPlatform = platform;
         }
-        }
+        character.jump();
+     }
  
         platform.draw();
     }
@@ -237,8 +238,4 @@ function gameLoop() {
     pop();
 }
   
-function keyPressed() {
-    if (keyCode === UP_ARROW && (character.isGrounded || character.breakingPlatform)) {
-        character.jump();
-    }
-}
+

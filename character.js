@@ -9,14 +9,14 @@ export default class Character {
    
 
         this.velocityY = 0;
-        this.gravity = 0.5;
+        this.gravity = 0.7;
         this.isGrounded = true;
         this.breakingPlatform = false;
     }
 
     jump() {
         if (this.isGrounded || this.breakingPlatform) {
-            this.velocityY = -12;
+            this.velocityY = -14;
             this.isGrounded = false;
             this.breakingPlatform = false;
             this.currentPlatform = null;
