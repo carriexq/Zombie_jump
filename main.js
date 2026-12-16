@@ -9,6 +9,7 @@ let characterImage;
 let buttonPlay;
 let backgroundImage;
 let platformImage;
+let breakingPlatformImage;
 let winHeight = 220; 
 let introImage;
 let buttonPlayAgainImage;
@@ -32,6 +33,7 @@ let currentGameState = gameState.intro;
 function preload() {
     backgroundImage = loadImage("image/background.png");
     platformImage = loadImage("image/platform.png");
+    breakingPlatformImage = loadImage("image/breakingplatform.png");
     buttonPlayImage = loadImage("image/buttonplay.png");
     characterImage = loadImage("image/zombiecat.png");
     introImage = loadImage("image/intro.png");
@@ -75,26 +77,26 @@ function setup() {
     platforms.push(new Platform(200, 2340, 100, 30, false, true, platformImage, false));
 
     // Lower part
-    platforms.push(new Platform(100, 2210, 100, 30, false, false, platformImage, true));
+    platforms.push(new Platform(100, 2210, 100, 30, false, false, breakingPlatformImage, true));
     platforms.push(new Platform(250, 2030, 100, 30, true, false, platformImage, false));
     platforms.push(new Platform(70, 1950, 100, 30, false, false, platformImage, false));
   
     // Middle part
     platforms.push(new Platform(220, 1820, 100, 30, false, false, platformImage, false));
     platforms.push(new Platform(40, 1690, 100, 30, false, true, platformImage, false));
-    platforms.push(new Platform(180, 1560, 100, 30, false, false, platformImage, true));
+    platforms.push(new Platform(180, 1560, 100, 30, false, false, breakingPlatformImage, true));
     platforms.push(new Platform(250, 1430, 100, 30, false, false, platformImage, false));
 
     // Upper part
     platforms.push(new Platform(80, 1250, 100, 30, true, false, platformImage, false));
-    platforms.push(new Platform(220, 1170, 100, 30, false, false, platformImage, true));
+    platforms.push(new Platform(220, 1170, 100, 30, false, false, breakingPlatformImage, true));
     platforms.push(new Platform(30, 980, 100, 30, true, false, platformImage, false));
     platforms.push(new Platform(180, 910, 100, 30, false, false, platformImage, false));
 
     // Top part
     platforms.push(new Platform(250, 780, 100, 30, false, false, platformImage, false));
     platforms.push(new Platform(80, 650, 100, 30, false, false, platformImage, false));
-    platforms.push(new Platform(200, 520, 100, 30, false, false, platformImage, true));
+    platforms.push(new Platform(200, 520, 100, 30, false, false, breakingPlatformImage, true));
     platforms.push(new Platform(40, 390, 100, 30, false, false, platformImage, false));
     platforms.push(new Platform(180, 260, 100, 30, false, false, platformImage, false));
    }
